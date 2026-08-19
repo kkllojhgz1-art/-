@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastebin Loadstring Generator</title>
+    <style>
+        body {
+            background-color: #0d1117;
+            color: #c9d1d9;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 25px;
+            width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+        }
+        h2 { color: #ff5555; margin-bottom: 20px; }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: white;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            background-color: #da3633;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        textarea {
+            width: 100%;
+            height: 100px;
+            background-color: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+            color: #58a6ff;
+            padding: 10px;
+            margin-top: 15px;
+            resize: none;
+            box-sizing: border-box;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Pastebin Loadstring</h2>
+        <input type="text" id="pastebinRaw" placeholder="วางลิงก์ Raw เช่น https://pastebin.com/raw/xxxxxx">
+        <button onclick="convert()">Generate</button>
+        <textarea id="output" readonly placeholder="ผลลัพธ์ Loadstring..."></textarea>
+    </div>
+
+    <script>
+        function convert() {
+            const rawUrl = document.getElementById('pastebinRaw').value.trim();
+            if (!rawUrl.includes("pastebin.com/raw/")) {
+                alert('กรุณาใส่ลิงก์ Pastebin Raw ให้ถูกต้อง!');
+                return;
+            }
+            const result = `loadstring(game:HttpGet("${rawUrl}"))()`;
+            document.getElementById('output').value = result;
+        }
+    </script>
+</body>
+  </html>
+  
